@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Флоресса — Цветочная мастерская</title>
+  <style>
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #fff;
+      color: #2a2a2a;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 680px;
+      background-color: #607a87;
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+    }
+    .hero__nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 52px;
+      flex-shrink: 0;
+    }
+    .hero__logo {
+      font-size: 20px;
+      letter-spacing: 0.03em;
+      color: rgba(255,255,255,0.93);
+      font-weight: 400;
+      font-family: 'Georgia', serif;
+    }
+    .hero__menu {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+    .hero__menu li a {
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      font-family: 'Georgia', serif;
+      font-weight: 400;
+      transition: opacity 0.2s;
+    }
+    .hero__menu li a:hover { opacity: 0.6; }
+    .hero__content {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px 220px;
+    }
+    .hero__title {
+      font-size: clamp(100px, 16vw, 210px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.96);
+      line-height: 1;
+      margin-bottom: 28px;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+    .hero__subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.87);
+      line-height: 1.5;
+      max-width: 520px;
+      margin-bottom: 48px;
+      letter-spacing: 0.015em;
+      font-family: 'Georgia', serif;
+    }
+    .hero__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      color: rgba(255,255,255,0.9);
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s;
+      font-family: 'Georgia', serif;
+      text-decoration: none;
+    }
+    .hero__btn:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.8);
+    }
+    .hero__flowers {
+      position: absolute;
+      bottom: -180px;
+      left: 0;
+      z-index: 6;
+      width: 100%;
+      height: 45%;
+      overflow: visible;
+    }
+    .hero__flowers img {
+      width: 100%;
+      height: auto;
+      display: block;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+    }
+    .hero__curve {
+      position: absolute;
+      bottom: 0;
+      left: -5%;
+      width: 110%;
+      z-index: 8;
+      transform: translateY(50%);
+    }
+    .hero__curve img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===================== ADVANTAGES ===================== */
+    .advantages {
+      position: relative;
+      background: #fff;
+      padding: 90px 48px 100px;
+      text-align: center;
+      z-index: 2;
+    }
+    .advantages__curve {
+      position: absolute;
+      top: -79px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+      z-index: 3;
+    }
+    .advantages__curve svg {
+      display: block;
+      width: 100%;
+      height: 80px;
+    }
+    .advantages__title {
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+      margin-bottom: 72px;
+      font-family: 'Georgia', serif;
+    }
+    .adv__row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .adv__circle {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid #c8c8c8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #fff;
+      margin: 0 -20px;
+      position: relative;
+      z-index: 1;
+    }
+    .adv__photo-circle {
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      margin: 0 -20px;
+      position: relative;
+      z-index: 2;
+      background: #e8ddd5;
+    }
+    .adv__photo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .adv__number {
+      font-size: clamp(56px, 6vw, 76px);
+      font-weight: 400;
+      color: #3a3a35;
+      line-height: 1;
+      font-family: 'Georgia', serif;
+      letter-spacing: -0.02em;
+    }
+    .adv__label {
+      font-size: 12px;
+      color: #999;
+      margin-top: 10px;
+      line-height: 1.55;
+      max-width: 120px;
+      text-align: center;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+
+    /* ===================== STATISTICS ===================== */
+    .statistics {
+      background: #fff;
+      padding: 90px 48px 100px;
+      text-align: center;
+    }
+    .statistics__headline {
+      font-size: clamp(20px, 2.8vw, 32px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+      margin-bottom: 64px;
+      font-family: 'Georgia', serif;
+    }
+    .statistics__headline strong { font-weight: 700; }
+    .statistics__cards {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .statistics__card {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 1px solid #c8c8c8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #fff;
+      margin: 0 -14px;
+    }
+    .statistics__number {
+      font-size: clamp(44px, 5vw, 64px);
+      font-weight: 400;
+      color: #3a3a35;
+      line-height: 1;
+      font-family: 'Georgia', serif;
+    }
+    .statistics__label {
+      font-size: 11px;
+      color: #888;
+      margin-top: 8px;
+      line-height: 1.5;
+      max-width: 110px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* ===================== CATALOG ===================== */
+    .catalog {
+      background: #fff;
+      padding: 0 64px 80px;
+    }
+    .catalog__item--open {
+      padding: 52px 0 56px;
+      border-bottom: 1px solid #ddd;
+    }
+    .catalog__open-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .catalog__item-name {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+      font-family: 'Georgia', serif;
+      line-height: 1.15;
+      min-width: 260px;
+    }
+    .catalog__item-prices {
+      display: flex;
+      gap: 80px;
+      align-items: flex-start;
+      flex: 1;
+    }
+    .catalog__price-col { display: flex; flex-direction: column; }
+    .catalog__price-size {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .catalog__price-value {
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 400;
+      color: #2a2a2a;
+      font-family: 'Georgia', serif;
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+    .catalog__photos {
+      display: flex;
+      gap: 28px;
+      padding-left: 350px;
+    }
+    .catalog__photos img {
+      width: 220px;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .catalog__accordion { list-style: none; }
+    .catalog__acc-item {
+      border-bottom: 1px solid #ddd;
+      overflow: hidden;
+    }
+    .catalog__acc-trigger {
+      display: grid;
+      grid-template-columns: 260px 1fr 1fr 36px;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 0;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.2s;
+    }
+    .catalog__acc-trigger:hover { opacity: 0.65; }
+    .catalog__acc-name {
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+      font-family: 'Georgia', serif;
+      line-height: 1.15;
+    }
+    .catalog__acc-tag {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #bbb;
+      font-style: italic;
+    }
+    .catalog__acc-plus {
+      font-size: 22px;
+      color: #bbb;
+      font-weight: 300;
+      line-height: 1;
+      text-align: right;
+      transition: transform 0.3s;
+      display: block;
+    }
+    .catalog__acc-item.is-open .catalog__acc-plus { transform: rotate(45deg); }
+    .catalog__acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .catalog__acc-item.is-open .catalog__acc-body {
+      max-height: 600px;
+      padding: 0 0 48px;
+    }
+    .catalog__acc-inner {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+    }
+    .catalog__acc-photo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .catalog__acc-photo img {
+      width: 200px;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .catalog__acc-price {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 400;
+      font-family: 'Georgia', serif;
+      color: #2a2a2a;
+    }
+    .catalog__acc-size {
+      font-size: 11px;
+      color: #aaa;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* ===================== CTA ===================== */
+    .cta {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cta__bg {
+      position: absolute;
+      inset: 0;
+      background-color: #b89080;
+    }
+    .cta__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cta__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(90,55,45,0.35);
+    }
+    .cta__content {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 60px 24px;
+    }
+    .cta__title {
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      font-family: 'Georgia', serif;
+    }
+    .cta__subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.5;
+      margin-bottom: 40px;
+    }
+    .cta__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.7);
+      color: #ffffff;
+      font-size: 15px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s;
+      font-family: 'Georgia', serif;
+      text-align: center;
+      line-height: 1.4;
+      padding: 0 16px;
+      text-decoration: none;
+    }
+    .cta__btn:hover { background: rgba(255,255,255,0.12); }
+
+    /* ===================== CONTACTS ===================== */
+    .contacts {
+      background: #fff;
+      padding: 80px 48px 120px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .contacts__title {
+      font-size: clamp(80px, 16vw, 220px);
+      font-weight: 400;
+      color: #ccc8c0;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1;
+      font-family: 'Georgia', serif;
+      white-space: nowrap;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .contacts__addresses {
+      font-size: 15px;
+      color: #888;
+      font-style: italic;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+    .contacts__socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+    .contacts__socials a {
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      color: #000000;
+      font-style: italic;
+      transition: color 0.2s;
+    }
+    .contacts__socials a:hover { color: #666; }
+
+    /* ===================== АДАПТИВ ===================== */
+    @media (max-width: 960px) {
+      .hero__nav { padding: 22px 32px; }
+      .hero__logo { font-size: 15px; }
+      .hero__menu { gap: 28px; }
+      .hero__menu li a { font-size: 14px; }
+      .hero__title { font-size: clamp(80px, 13vw, 160px); }
+      .hero__content { padding-bottom: 200px; }
+      .hero__flowers { height: 42%; }
+      .adv__circle { width: 200px; height: 200px; }
+      .adv__photo-circle { width: 240px; height: 240px; }
+      .statistics__cards { max-width: 760px; }
+      .statistics__card { width: 170px; height: 170px; }
+      .catalog { padding: 0 32px 60px; }
+      .catalog__open-header { gap: 32px; }
+      .catalog__item-name { min-width: 200px; font-size: 28px; }
+      .catalog__item-prices { gap: 48px; }
+      .catalog__photos { padding-left: 200px; }
+      .catalog__photos img { width: 180px; height: 240px; }
+      .catalog__acc-trigger { grid-template-columns: 200px 1fr 1fr 32px; gap: 20px; }
+      .catalog__acc-name { font-size: 22px; }
+      .contacts { padding: 60px 32px 90px; }
+      .contacts__title { font-size: clamp(64px, 13vw, 160px); }
+    }
+
+    @media (max-width: 640px) {
+      .hero__nav { padding: 18px 20px; }
+      .hero__menu { display: none; }
+      .hero__title { font-size: clamp(64px, 16vw, 108px); letter-spacing: 0.06em; }
+      .hero__subtitle { font-size: 14px; margin-bottom: 36px; }
+      .hero__btn { width: 110px; height: 110px; }
+      .hero__content { padding-bottom: 180px; }
+      .hero__flowers { height: 38%; }
+      .advantages { padding: 56px 20px 64px; }
+      .adv__row { flex-direction: column; gap: 20px; }
+      .adv__circle { width: 210px; height: 210px; margin: 0; }
+      .adv__photo-circle { width: 240px; height: 240px; margin: 0; }
+      .statistics { padding: 52px 20px 60px; }
+      .statistics__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; justify-items: center; }
+      .statistics__card { margin: 0; width: 150px; height: 150px; }
+      .catalog { padding: 0 20px 48px; }
+      .catalog__open-header { flex-direction: column; gap: 24px; }
+      .catalog__item-name { min-width: unset; font-size: 26px; }
+      .catalog__item-prices { gap: 32px; }
+      .catalog__photos { padding-left: 0; gap: 14px; }
+      .catalog__photos img { width: 150px; height: 200px; }
+      .catalog__acc-trigger { grid-template-columns: 1fr auto; gap: 12px; padding: 24px 0; }
+      .catalog__acc-tag { display: none; }
+      .catalog__acc-name { font-size: 20px; }
+      .catalog__acc-photo img { width: 150px; height: 200px; }
+      .cta__title { font-size: clamp(28px, 8vw, 48px); }
+      .contacts { padding: 40px 20px 70px; }
+      .contacts__title { font-size: clamp(52px, 18vw, 100px); }
+      .contacts__socials { gap: 28px; }
+    }
+
+    @media (max-width: 380px) {
+      .hero__title { font-size: 56px; letter-spacing: 0.05em; }
+      .hero__btn { width: 96px; height: 96px; font-size: 10px; }
+      .hero__content { padding-bottom: 160px; }
+      .hero__flowers { height: 35%; }
+      .adv__circle { width: 180px; height: 180px; }
+      .adv__photo-circle { width: 200px; height: 200px; }
+      .statistics__card { width: 130px; height: 130px; }
+      .catalog__photos img { width: 130px; height: 170px; }
+      .catalog__item-name { font-size: 22px; }
+      .catalog__price-value { font-size: 32px; }
+      .catalog__acc-photo img { width: 130px; height: 170px; }
+      .cta { min-height: 340px; }
+      .cta__btn { width: 140px; height: 140px; font-size: 12px; }
+      .contacts__title { font-size: 46px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <nav class="hero__nav">
+      <span class="hero__logo">Цветочная мастерская</span>
+      <ul class="hero__menu">
+        <li><a href="#">О нас</a></li>
+        <li><a href="#">Наша услуги</a></li>
+        <li><a href="#">Как заказать</a></li>
+        <li><a href="#">Условия доставки</a></li>
+        <li><a href="#">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="hero__content">
+      <h1 class="hero__title" style="font-size:0;line-height:0;">
+        <img src="https://optim.tildacdn.com/tild6437-6466-4235-a162-626366373632/-/resize/802x/-/format/webp/Group_20.png.webp" alt="Флоресса — цветочная мастерская, доставка букетов по Москве" style="max-width:75%;height:auto;">
+      </h1>
+      <p class="hero__subtitle">
+        Свежие цветы для особенных моментов.<br>
+        Соберём букет вручную и доставим по Москве в течение часа.
+      </p>
+      <a href="#" class="hero__btn">ЗАКАЗАТЬ</a>
+    </div>
+    <!-- HERO FLOWERS AREA -->
+    <div class="hero__flowers">
+      <img src="https://optim.tildacdn.com/tild3732-3166-4137-b538-356165333230/-/format/webp/Group_21.png.webp" alt="цветы">
+    </div>
+    <div class="hero__curve">
+      <img src="https://optim.tildacdn.com/tild3137-3637-4237-b563-363533333539/-/format/webp/noroot.png.webp" alt="">
+    </div>
+  </section>
+
+  <!-- ===================== ADVANTAGES ===================== -->
+  <section class="advantages">
+    <div class="advantages__curve">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 C360,0 1080,0 1440,80 L1440,80 L0,80 Z" fill="#607a87"/>
+      </svg>
+    </div>
+    <h2 class="advantages__title">Ваш заказ — наша забота</h2>
+    <div class="adv__row">
+      <div class="adv__circle">
+        <span class="adv__number">60</span>
+        <span class="adv__label">минут на доставку<br>или скидка на заказ</span>
+      </div>
+      <div class="adv__photo-circle">
+        <img src="https://optim.tildacdn.com/tild3939-6565-4361-a136-393766653662/-/resize/325x/-/format/webp/Ellipse_20.png.webp" alt="флорист">
+      </div>
+      <div class="adv__circle">
+        <span class="adv__number">13</span>
+        <span class="adv__label">цветочных студий<br>по всему городу</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATISTICS ===================== -->
+  <section class="statistics">
+    <h2 class="statistics__headline">Более <strong>2 000</strong> доставленных букетов</h2>
+    <div class="statistics__cards">
+      <div class="statistics__card">
+        <span class="statistics__number">60</span>
+        <span class="statistics__label">минут на доставку<br>или скидка на заказ</span>
+      </div>
+      <div class="statistics__card">
+        <span class="statistics__number">13</span>
+        <span class="statistics__label">цветочных студий<br>по всему городу</span>
+      </div>
+      <div class="statistics__card">
+        <span class="statistics__number">45+</span>
+        <span class="statistics__label">букетов на<br>ваш выбор</span>
+      </div>
+      <div class="statistics__card">
+        <span class="statistics__number">1354</span>
+        <span class="statistics__label">довольных<br>клиента</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATALOG ===================== -->
+  <section class="catalog">
+    <div class="catalog__item catalog__item--open">
+      <div class="catalog__open-header">
+        <h3 class="catalog__item-name">Пионовидные<br>розы</h3>
+        <div class="catalog__item-prices">
+          <div class="catalog__price-col">
+            <span class="catalog__price-size">50 см</span>
+            <span class="catalog__price-value">89 руб.</span>
+          </div>
+          <div class="catalog__price-col">
+            <span class="catalog__price-size">70 см</span>
+            <span class="catalog__price-value">119 руб.</span>
+          </div>
+        </div>
+      </div>
+      <div class="catalog__photos">
+        <img src="https://optim.tildacdn.com/tild3532-6534-4536-b039-386130333962/-/format/webp/Vibrant_Floral_Bouqu.png.webp" alt="пионовидные розы 50см">
+      </div>
+    </div>
+    <ul class="catalog__accordion">
+      <li class="catalog__acc-item">
+        <div class="catalog__acc-trigger" onclick="toggleAcc(this)">
+          <span class="catalog__acc-name">Весенняя<br>коллекция</span>
+          <span class="catalog__acc-tag">Сезонные цвета</span>
+          <span class="catalog__acc-tag">Лёгкие композиции</span>
+          <span class="catalog__acc-plus">+</span>
+        </div>
+        <div class="catalog__acc-body">
+          <div class="catalog__acc-inner">
+            <div class="catalog__acc-photo">
+              <div style="width:200px;height:260px;background:#f5f0eb;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;font-style:italic;">фото</div>
+              <div><div class="catalog__acc-size">Букет</div><div class="catalog__acc-price">от 1 200 руб.</div></div>
+            </div>
+            <div class="catalog__acc-photo">
+              <div style="width:200px;height:260px;background:#ede8e2;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;font-style:italic;">фото</div>
+              <div><div class="catalog__acc-size">Композиция</div><div class="catalog__acc-price">от 2 400 руб.</div></div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="catalog__acc-item">
+        <div class="catalog__acc-trigger" onclick="toggleAcc(this)">
+          <span class="catalog__acc-name">Букеты на<br>каждый день</span>
+          <span class="catalog__acc-tag">Для любого повода</span>
+          <span class="catalog__acc-tag">Ежедневная свежесть</span>
+          <span class="catalog__acc-plus">+</span>
+        </div>
+        <div class="catalog__acc-body">
+          <div class="catalog__acc-inner">
+            <div class="catalog__acc-photo">
+              <div style="width:200px;height:260px;background:#f5f0eb;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;font-style:italic;">фото</div>
+              <div><div class="catalog__acc-size">Небольшой</div><div class="catalog__acc-price">от 800 руб.</div></div>
+            </div>
+            <div class="catalog__acc-photo">
+              <div style="width:200px;height:260px;background:#ede8e2;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;font-style:italic;">фото</div>
+              <div><div class="catalog__acc-size">Стандарт</div><div class="catalog__acc-price">от 1 500 руб.</div></div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="catalog__acc-item">
+        <div class="catalog__acc-trigger" onclick="toggleAcc(this)">
+          <span class="catalog__acc-name">Композиции<br>в коробках</span>
+          <span class="catalog__acc-tag">Premium оформление</span>
+          <span class="catalog__acc-tag">Готовый подарок</span>
+          <span class="catalog__acc-plus">+</span>
+        </div>
+        <div class="catalog__acc-body">
+          <div class="catalog__acc-inner">
+            <div class="catalog__acc-photo">
+              <div style="width:200px;height:260px;background:#f5f0eb;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;font-style:italic;">фото</div>
+              <div><div class="catalog__acc-size">Мини-коробка</div><div class="catalog__acc-price">от 2 200 руб.</div></div>
+            </div>
+            <div class="catalog__acc-photo">
+              <div style="width:200px;height:260px;background:#ede8e2;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;font-style:italic;">фото</div>
+              <div><div class="catalog__acc-size">Большая коробка</div><div class="catalog__acc-price">от 4 500 руб.</div></div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="catalog__acc-item">
+        <div class="catalog__acc-trigger" onclick="toggleAcc(this)">
+          <span class="catalog__acc-name">Авторские<br>букеты</span>
+          <span class="catalog__acc-tag">Собраны флористом</span>
+          <span class="catalog__acc-tag">Уникальные сочетания</span>
+          <span class="catalog__acc-plus">+</span>
+        </div>
+        <div class="catalog__acc-body">
+          <div class="catalog__acc-inner">
+            <div class="catalog__acc-photo">
+              <div style="width:200px;height:260px;background:#f5f0eb;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;font-style:italic;">фото</div>
+              <div><div class="catalog__acc-size">Авторский</div><div class="catalog__acc-price">от 3 000 руб.</div></div>
+            </div>
+            <div class="catalog__acc-photo">
+              <div style="width:200px;height:260px;background:#ede8e2;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;font-style:italic;">фото</div>
+              <div><div class="catalog__acc-size">Премиум</div><div class="catalog__acc-price">от 6 000 руб.</div></div>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta">
+    <div class="cta__bg">
+      <img src="https://static3.tildacdn.com/tild3330-3964-4630-a231-333066313539/Rectangle_52.png" alt="сакура">
+    </div>
+    <div class="cta__overlay"></div>
+    <div class="cta__content">
+      <h2 class="cta__title">Не знаете,<br>что выбрать?</h2>
+      <p class="cta__subtitle">Флорист соберёт букет под ваш бюджет,<br>повод и пожелания</p>
+      <a href="#" class="cta__btn">Подобрать<br>букет</a>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACTS ===================== -->
+  <section class="contacts" id="contacts">
+    <h2 class="contacts__title">КОНТАКТЫ</h2>
+    <p class="contacts__addresses">Адреса магазинов</p>
+    <div class="contacts__socials">
+      <a href="#">instagram</a>
+      <a href="#">vk</a>
+      <a href="#">telegram</a>
+    </div>
+  </section>
+
+  <script>
+    function toggleAcc(trigger) {
+      var item = trigger.parentElement;
+      var isOpen = item.classList.contains('is-open');
+      var allItems = document.querySelectorAll('.catalog__acc-item');
+      allItems.forEach(function(el) { el.classList.remove('is-open'); });
+      if (!isOpen) { item.classList.add('is-open'); }
+    }
+  </script>
+
+</body>
+</html>
